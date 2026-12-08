@@ -7,13 +7,13 @@ import HookahIcon from '../components/HookahIcon';
 
 const HERO_SLIDES = [
   {
-    img: '/images/hero-shop.svg',
+    img: '/images/hero-shop.jpg',
     title: 'فخامة الشيشة الأصيلة',
     highlight: 'شيش كاملة، أجزاء أصلية وفحم طبيعي',
     sub: 'تشكيلة مختارة من أفخم الشيش الستانلس والكريستال والرؤوس والخراطيم بجودة تدوم.',
   },
   {
-    img: '/images/hero-delivery.svg',
+    img: '/images/hero-delivery.jpg',
     title: 'شيشتك الجاهزة أينما كنت',
     highlight: 'توصيل شيشة دليفري في أي مكان',
     sub: 'تصلك الشيشة معقمة ومغلفة ومشتعلة بنكهتك المفضلة خلال ساعة، وتُسترجع بعد الجلسة.',
@@ -73,11 +73,11 @@ export default function Home({
             src={s.img}
             alt={s.title}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-              idx === slide ? 'opacity-45' : 'opacity-0'
+              idx === slide ? 'opacity-65' : 'opacity-0'
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/65 to-[#0F172A]/80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/45 to-[#0F172A]/70" />
 
         {/* Prev / Next Arrows */}
         <button
