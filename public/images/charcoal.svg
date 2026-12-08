@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="m3" cx="55%" cy="45%" r="65%"><stop offset="0%" stop-color="#332010"/><stop offset="55%" stop-color="#13161e"/><stop offset="100%" stop-color="#080a0f"/></radialGradient>
+    <radialGradient id="gl3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/><stop offset="55%" stop-color="#cc8400" stop-opacity="0.55"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#m3)"/>
+  <path d="M0 150 Q180 90 400 180" fill="none" stroke="#cc8400" stroke-opacity="0.14" stroke-width="1.5"/>
+  <ellipse cx="200" cy="318" rx="125" ry="18" fill="#000" opacity="0.55"/>
+  <g stroke="#090b10" stroke-width="2">
+    <polygon points="105,220 165,205 195,235 135,250" fill="#334155"/>
+    <polygon points="105,220 135,250 135,305 105,275" fill="#0f172a"/>
+    <polygon points="135,250 195,235 195,290 135,305" fill="#1e293b"/>
+    <polygon points="180,195 240,180 270,210 210,225" fill="#475569"/>
+    <polygon points="180,195 210,225 210,280 180,250" fill="#0f172a"/>
+    <polygon points="210,225 270,210 270,265 210,280" fill="#1e293b"/>
+  </g>
+  <circle cx="265" cy="272" r="64" fill="url(#gl3)"/>
+  <polygon points="232,248 278,236 302,258 256,270" fill="#fbbf24"/>
+  <polygon points="232,248 256,270 256,312 232,290" fill="#b45309"/>
+  <polygon points="256,270 302,258 302,300 256,312" fill="#cc8400"/>
+</svg>

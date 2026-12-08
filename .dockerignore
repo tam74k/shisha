@@ -1,0 +1,7 @@
+node_modules
+dist
+backups
+shop.db
+shop.db-*
+.git
+.env

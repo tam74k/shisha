@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #CC8400;
+  --color-gold-hover: #B37400;
+  --color-navy: #0F172A;
+  --color-alt: #F8F9FB;
+  --color-border: #E5E7EB;
+  --color-star: #FBBF24;
+  --color-muted: #6B7280;
+  --font-sans: "Cairo", system-ui, Tahoma, sans-serif;
+  --font-logo: "Lalezar", "Cairo", system-ui, Tahoma, sans-serif;
+  --radius-card: 16px;
+  --radius-ctrl: 12px;
+  --radius-badge: 6px;
+}
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-alt: #F8F9FB;
+  --bg-card: #FFFFFF;
+  --text-main: #0F172A;
+  --text-muted: #6B7280;
+  --border-c: #E5E7EB;
+  --bg-header: rgba(255, 255, 255, 0.96);
+}
+
+html.dark {
+  --bg-page: #0B0F17;
+  --bg-alt: #111827;
+  --bg-card: #161E2E;
+  --text-main: #F8FAFC;
+  --text-muted: #9CA3AF;
+  --border-c: #263042;
+  --bg-header: rgba(15, 23, 42, 0.95);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-c);
+  border-radius: var(--radius-card);
+}
+
+.surface-alt {
+  background-color: var(--bg-alt);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
