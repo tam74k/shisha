@@ -2,6 +2,7 @@ import { Check, ShieldCheck, Truck, Sparkles, Award } from 'lucide-react';
 import { Product } from '../types';
 import ProductCard from '../components/ProductCard';
 import Stars from '../components/Stars';
+import HookahIcon from '../components/HookahIcon';
 
 export default function Home({
   products,
@@ -65,7 +66,18 @@ export default function Home({
             </a>
             <a
               href="#delivery"
-              className="rounded-[12px] bg-white/10 hover:bg-white/20 backdrop-blur border border-white/25 text-white px-7 py-3.5 text-sm sm:text-base font-bold transition"
+              className="rounded-[12px] bg-white/15 hover:bg-[#CC8400] backdrop-blur border border-[#CC8400] text-white px-7 py-3.5 text-sm sm:text-base font-extrabold inline-flex items-center gap-2 transition shadow-lg"
+            >
+              <HookahIcon size={18} />
+              <span>اطلب إيجار شيشة الآن</span>
+            </a>
+            <a
+              href="#collections"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="rounded-[12px] bg-white/10 hover:bg-white/20 backdrop-blur border border-white/25 text-white px-6 py-3.5 text-sm sm:text-base font-bold transition"
             >
               استكشف المجموعات
             </a>
@@ -85,7 +97,7 @@ export default function Home({
       </section>
 
       {/* 2. Featured Collections */}
-      <section className="max-w-7xl mx-auto px-4 py-14 space-y-6">
+      <section id="collections" className="max-w-7xl mx-auto px-4 py-14 space-y-6">
         <div className="text-center space-y-1">
           <h2 className="text-2xl sm:text-3xl font-extrabold">المجموعات المميزة</h2>
           <p className="text-sm text-[var(--text-muted)]">اختر ما يناسب ذوقك من أقسامنا المختارة</p>
