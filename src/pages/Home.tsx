@@ -73,11 +73,11 @@ export default function Home({
             src={s.img}
             alt={s.title}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-              idx === slide ? 'opacity-65' : 'opacity-0'
+              idx === slide ? 'opacity-95' : 'opacity-0'
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/45 to-[#0F172A]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/60 via-transparent to-[#0F172A]/30" />
 
         {/* Prev / Next Arrows */}
         <button
@@ -97,7 +97,7 @@ export default function Home({
           <ChevronLeft size={20} />
         </button>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-6 py-16">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-6 py-16 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
           <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight tracking-tight">
             {current.title}
             <span className="block text-[#CC8400] mt-2 text-2xl sm:text-4xl">{current.highlight}</span>
