@@ -6,7 +6,6 @@ import {
   Trash2,
   Save,
   RefreshCw,
-  Flame,
   Phone,
   MapPin,
   RotateCcw,
@@ -21,6 +20,7 @@ import {
 } from 'lucide-react';
 import { ORDER_STATUS_LABEL, ShishaUnit, UNIT_STATUS_LABEL } from '../types';
 import { formatNum, formatPrice } from '../utils/format';
+import HookahIcon from '../components/HookahIcon';
 
 function parseDbDate(s?: string | null): number {
   if (!s) return 0;
@@ -218,7 +218,7 @@ export default function Admin() {
         <div className="surface-card p-6 w-full max-w-sm shadow-sm space-y-4">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-full bg-[#CC8400] text-white flex items-center justify-center">
-              <Flame size={20} />
+              <HookahIcon size={21} />
             </div>
             <div>
               <h1 className="text-lg font-extrabold">لوحة تحكم مزاج</h1>
@@ -428,7 +428,7 @@ export default function Admin() {
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Flame className="text-[#CC8400]" size={22} />
+            <HookahIcon className="text-[#CC8400]" size={22} />
             <h1 className="text-base sm:text-lg font-extrabold">لوحة إدارة العمليات والوردية</h1>
           </div>
           <div className="flex items-center gap-2">

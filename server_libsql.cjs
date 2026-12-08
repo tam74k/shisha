@@ -769,7 +769,7 @@ cron.schedule('0 4 * * *', () => {
   }
 });
 
-app.get('/favicon.ico', (_, res) => res.redirect('/images/shisha-stainless.svg'));
+app.get('/favicon.ico', (_, res) => res.redirect('/favicon.svg'));
 
 const distDir = path.join(__dirname, 'dist');
 if (fs.existsSync(distDir)) {

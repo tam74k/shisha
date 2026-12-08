@@ -1,5 +1,6 @@
-import { Flame, MessageCircle, Phone, MapPin } from 'lucide-react';
+import { MessageCircle, Phone, MapPin } from 'lucide-react';
 import { STORE_SETTINGS } from '../utils/format';
+import HookahIcon from './HookahIcon';
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="w-9 h-9 rounded-full bg-[#CC8400] text-white flex items-center justify-center">
-              <Flame size={19} />
+              <HookahIcon size={20} />
             </span>
             <span className="font-logo text-3xl text-[#CC8400]">{STORE_SETTINGS.brand}</span>
           </div>

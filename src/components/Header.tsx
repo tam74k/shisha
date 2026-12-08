@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Flame,
   Search,
   Heart,
   ShoppingBag,
@@ -14,6 +13,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { STORE_SETTINGS, formatNum } from '../utils/format';
+import HookahIcon from './HookahIcon';
 
 export default function Header({
   hash,
@@ -95,7 +95,7 @@ export default function Header({
             </button>
             <a href="#" className="flex items-center gap-2">
               <span className="w-9 h-9 rounded-full bg-[#CC8400] text-white flex items-center justify-center shadow-xs">
-                <Flame size={19} />
+                <HookahIcon size={20} />
               </span>
               <span className="font-logo text-2xl sm:text-3xl text-[#CC8400] tracking-wide leading-none">
                 {STORE_SETTINGS.brand}

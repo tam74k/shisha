@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0F172A"/>
+  <g fill="none" stroke="#CC8400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bowl -->
+    <path d="M26 11h12l-2 7h-8z" fill="#CC8400"/>
+    <!-- Tray -->
+    <path d="M21 20h22"/>
+    <!-- Stem -->
+    <path d="M32 18v18"/>
+    <!-- Glass Base -->
+    <path d="M26 36l-7 15a3 3 0 0 0 2.7 4h20.6a3 3 0 0 0 2.7-4l-7-15z" fill="#CC8400" fill-opacity="0.25"/>
+    <!-- Hose -->
+    <path d="M27 38c-9 2-12 10-7 15 3 3 6 0 5-5"/>
+  </g>
+</svg>
