@@ -65,27 +65,27 @@ export default function Home({
 
   return (
     <div>
-      {/* 1. Responsive Hero Slider (full 16:9 image on mobile, expands with screen width) */}
+      {/* 1. Responsive Hero Slider (100% uncropped natural ratio on mobile, expands on md+) */}
       <section className="relative bg-[#0F172A] text-white overflow-hidden">
-        <div className="relative w-full aspect-video sm:aspect-[16/9] sm:max-h-[85vh] overflow-hidden">
+        <div className="relative w-full md:h-[72vh] lg:h-[82vh] md:min-h-[500px] overflow-hidden">
           {HERO_SLIDES.map((s, idx) => (
             <img
               key={s.img}
               src={s.img}
               alt={s.title}
-              className={`absolute inset-0 w-full h-full object-contain sm:object-cover object-center transition-opacity duration-700 ${
-                idx === slide ? 'opacity-95' : 'opacity-0'
+              className={`w-full h-auto md:absolute md:inset-0 md:h-full md:object-cover object-center transition-opacity duration-700 ${
+                idx === slide ? 'block opacity-95' : 'hidden md:block opacity-0 pointer-events-none'
               }`}
             />
           ))}
-          <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#0F172A]/70 via-transparent to-[#0F172A]/30" />
+          <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#0F172A]/70 via-transparent to-[#0F172A]/30" />
 
           {/* Prev / Next Arrows */}
           <button
             type="button"
             onClick={() => setSlide((s) => (s - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
             aria-label="الشريحة السابقة"
-            className="flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#CC8400] text-white items-center justify-center backdrop-blur transition"
+            className="flex absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/45 hover:bg-[#CC8400] text-white items-center justify-center backdrop-blur transition"
           >
             <ChevronRight size={18} />
           </button>
@@ -93,13 +93,13 @@ export default function Home({
             type="button"
             onClick={() => setSlide((s) => (s + 1) % HERO_SLIDES.length)}
             aria-label="الشريحة التالية"
-            className="flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-[#CC8400] text-white items-center justify-center backdrop-blur transition"
+            className="flex absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 md:w-10 md:h-10 rounded-full bg-black/45 hover:bg-[#CC8400] text-white items-center justify-center backdrop-blur transition"
           >
             <ChevronLeft size={18} />
           </button>
 
           {/* Mobile Dots inside image bottom */}
-          <div className="flex sm:hidden items-center justify-center gap-2 absolute bottom-2.5 inset-x-0 z-10">
+          <div className="flex md:hidden items-center justify-center gap-2 absolute bottom-2.5 inset-x-0 z-10">
             {HERO_SLIDES.map((_, idx) => (
               <button
                 key={idx}
@@ -114,27 +114,27 @@ export default function Home({
           </div>
         </div>
 
-        {/* Hero Text & CTAs: below image on mobile, overlaid on sm+ */}
-        <div className="sm:absolute sm:inset-0 sm:flex sm:items-center sm:justify-center z-10 pointer-events-none">
-          <div className="pointer-events-auto max-w-4xl mx-auto px-4 text-center space-y-4 sm:space-y-6 py-7 sm:py-16 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-            <h1 className="text-2xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+        {/* Hero Text & CTAs: below image on mobile (< md), overlaid on md+ */}
+        <div className="md:absolute md:inset-0 md:flex md:items-center md:justify-center z-10 pointer-events-none">
+          <div className="pointer-events-auto max-w-4xl mx-auto px-4 text-center space-y-4 md:space-y-6 py-7 md:py-16 drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
               {current.title}
-              <span className="block text-[#CC8400] mt-1.5 sm:mt-2 text-lg sm:text-3xl lg:text-4xl">
+              <span className="block text-[#CC8400] mt-1.5 md:mt-2 text-lg sm:text-2xl md:text-3xl lg:text-4xl">
                 {current.highlight}
               </span>
             </h1>
-            <p className="text-xs sm:text-base lg:text-lg text-gray-300 max-w-2xl mx-auto">{current.sub}</p>
+            <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-300 max-w-2xl mx-auto">{current.sub}</p>
 
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 md:gap-3 pt-1">
               <a
                 href="#shop"
-                className="rounded-[12px] bg-[#CC8400] hover:bg-[#B37400] text-white px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-base font-extrabold transition shadow-lg"
+                className="rounded-[12px] bg-[#CC8400] hover:bg-[#B37400] text-white px-5 md:px-7 py-3 md:py-3.5 text-xs md:text-base font-extrabold transition shadow-lg"
               >
                 تسوّق الآن
               </a>
               <a
                 href="#delivery"
-                className="rounded-[12px] bg-white/15 hover:bg-[#CC8400] backdrop-blur border border-[#CC8400] text-white px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-base font-extrabold inline-flex items-center gap-2 transition shadow-lg"
+                className="rounded-[12px] bg-white/15 hover:bg-[#CC8400] backdrop-blur border border-[#CC8400] text-white px-5 md:px-7 py-3 md:py-3.5 text-xs md:text-base font-extrabold inline-flex items-center gap-2 transition shadow-lg"
               >
                 <HookahIcon size={18} />
                 <span>اطلب إيجار شيشة الآن</span>
@@ -145,14 +145,14 @@ export default function Home({
                   e.preventDefault();
                   document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="rounded-[12px] bg-white/10 hover:bg-white/20 backdrop-blur border border-white/25 text-white px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-base font-bold transition"
+                className="rounded-[12px] bg-white/10 hover:bg-white/20 backdrop-blur border border-white/25 text-white px-5 md:px-6 py-3 md:py-3.5 text-xs md:text-base font-bold transition"
               >
                 استكشف المجموعات
               </a>
             </div>
 
             {/* Desktop Slider Dots */}
-            <div className="hidden sm:flex items-center justify-center gap-2 pt-2">
+            <div className="hidden md:flex items-center justify-center gap-2 pt-2">
               {HERO_SLIDES.map((_, idx) => (
                 <button
                   key={idx}
@@ -166,7 +166,7 @@ export default function Home({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-2 text-xs sm:text-sm text-gray-200">
+            <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6 pt-2 text-xs md:text-sm text-gray-200">
               {['أصلي ١٠٠٪', 'توصيل سريع', 'ضمان الجودة'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 font-bold">
                   <span className="w-5 h-5 rounded-full bg-[#CC8400]/20 text-[#CC8400] flex items-center justify-center">
