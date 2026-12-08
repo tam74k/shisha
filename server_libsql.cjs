@@ -769,6 +769,8 @@ cron.schedule('0 4 * * *', () => {
   }
 });
 
+app.get('/favicon.ico', (_, res) => res.redirect('/images/shisha-stainless.svg'));
+
 const distDir = path.join(__dirname, 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
@@ -776,6 +778,8 @@ if (fs.existsSync(distDir)) {
     if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) return next();
     res.sendFile(path.join(distDir, 'index.html'));
   });
+} else {
+  console.warn('Warning: dist/ folder not found. Run "npm run build" for production.');
 }
 
 const PORT = Number(process.env.PORT) || 3001;
