@@ -1,8 +1,24 @@
-import { Check, ShieldCheck, Truck, Sparkles, Award } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, ShieldCheck, Truck, Sparkles, Award, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '../types';
 import ProductCard from '../components/ProductCard';
 import Stars from '../components/Stars';
 import HookahIcon from '../components/HookahIcon';
+
+const HERO_SLIDES = [
+  {
+    img: '/images/hero-shop.svg',
+    title: 'فخامة الشيشة الأصيلة',
+    highlight: 'شيش كاملة، أجزاء أصلية وفحم طبيعي',
+    sub: 'تشكيلة مختارة من أفخم الشيش الستانلس والكريستال والرؤوس والخراطيم بجودة تدوم.',
+  },
+  {
+    img: '/images/hero-delivery.svg',
+    title: 'شيشتك الجاهزة أينما كنت',
+    highlight: 'توصيل شيشة دليفري في أي مكان',
+    sub: 'تصلك الشيشة معقمة ومغلفة ومشتعلة بنكهتك المفضلة خلال ساعة، وتُسترجع بعد الجلسة.',
+  },
+];
 
 export default function Home({
   products,
@@ -17,6 +33,14 @@ export default function Home({
   onAddToCart: (p: Product) => void;
   onSelectCategory: (cat: string) => void;
 }) {
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setSlide((s) => (s + 1) % HERO_SLIDES.length), 5500);
+    return () => clearInterval(t);
+  }, []);
+
+  const current = HERO_SLIDES[slide];
   const bestSellers = products.filter((p) => p.kind === 'shop').slice(0, 4);
 
   const collections = [
@@ -41,22 +65,45 @@ export default function Home({
 
   return (
     <div>
-      {/* 1. Full-Screen Hero */}
+      {/* 1. Full-Screen Hero Slider */}
       <section className="relative min-h-[82vh] flex items-center justify-center text-white overflow-hidden bg-[#0F172A]">
-        <img
-          src="/images/shisha-stainless.svg"
-          alt="شيشة فاخرة"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/70 to-[#0F172A]/80" />
-        <div className="relative max-w-4xl mx-auto px-4 text-center space-y-6 py-16">
+        {HERO_SLIDES.map((s, idx) => (
+          <img
+            key={s.img}
+            src={s.img}
+            alt={s.title}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+              idx === slide ? 'opacity-45' : 'opacity-0'
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/65 to-[#0F172A]/80" />
+
+        {/* Prev / Next Arrows */}
+        <button
+          type="button"
+          onClick={() => setSlide((s) => (s - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+          aria-label="الشريحة السابقة"
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-[#CC8400] text-white items-center justify-center backdrop-blur transition"
+        >
+          <ChevronRight size={20} />
+        </button>
+        <button
+          type="button"
+          onClick={() => setSlide((s) => (s + 1) % HERO_SLIDES.length)}
+          aria-label="الشريحة التالية"
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-[#CC8400] text-white items-center justify-center backdrop-blur transition"
+        >
+          <ChevronLeft size={20} />
+        </button>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-6 py-16">
           <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight tracking-tight">
-            فخامة الشيشة الأصيلة
-            <span className="block text-[#CC8400] mt-2">في متجرك أو عند باب بيتك</span>
+            {current.title}
+            <span className="block text-[#CC8400] mt-2 text-2xl sm:text-4xl">{current.highlight}</span>
           </h1>
-          <p className="text-sm sm:text-lg text-gray-300 max-w-2xl mx-auto">
-            تشكيلة مختارة من أفخم الشيش الستانلس والكريستال والفحم الطبيعي، بالإضافة لخدمة توصيل الشيشة الجاهزة.
-          </p>
+          <p className="text-sm sm:text-lg text-gray-300 max-w-2xl mx-auto">{current.sub}</p>
+
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <a
               href="#shop"
@@ -83,7 +130,22 @@ export default function Home({
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-6 text-xs sm:text-sm text-gray-200">
+          {/* Slider Dots */}
+          <div className="flex items-center justify-center gap-2 pt-2">
+            {HERO_SLIDES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setSlide(idx)}
+                aria-label={`شريحة ${idx + 1}`}
+                className={`h-2.5 rounded-full transition-all ${
+                  idx === slide ? 'w-8 bg-[#CC8400]' : 'w-2.5 bg-white/35 hover:bg-white/60'
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs sm:text-sm text-gray-200">
             {['أصلي ١٠٠٪', 'توصيل سريع', 'ضمان الجودة'].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5 font-bold">
                 <span className="w-5 h-5 rounded-full bg-[#CC8400]/20 text-[#CC8400] flex items-center justify-center">
@@ -165,7 +227,7 @@ export default function Home({
             <span className="text-xs font-extrabold text-[#CC8400]">قصة العلامة</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold">شغف التفاصيل وجودة الصنعة</h2>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-              انطلقت علامة مزاج لتقديم تجربة متكاملة لعشاق الشيشة الراقية، حيث نجمع بين التصميم العصري والخامات الأصلية المقاومة للصدأ مع عناية فائقة بالتغليف والتوصيل.
+              انطلقت علامة مزاج لتقديم تجربة متكاملة تجمع بين أصالة التصميم والخامات الأصلية المقاومة للصدأ مع عناية فائقة بالتغليف والتوصيل.
             </p>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">
               سواء كنت تبحث عن شيشة تدوم لسنوات أو ترغب في جلسة جاهزة تصلك معقمة ومشتعلة حتى باب بيتك، نضمن لك تجربة ثابتة في كل مرة.

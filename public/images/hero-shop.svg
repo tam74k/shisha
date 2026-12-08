@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="bgS" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#2b2113"/><stop offset="55%" stop-color="#0f172a"/><stop offset="100%" stop-color="#060911"/></radialGradient>
+    <linearGradient id="goldS" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9a6400"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#784b00"/></linearGradient>
+    <linearGradient id="steelS" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#475569"/><stop offset="45%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgS)"/>
+  <path d="M0 240 Q420 120 880 300 T1600 200 M0 680 Q520 560 1050 740 T1600 620" fill="none" stroke="#CC8400" stroke-opacity="0.16" stroke-width="2"/>
+  <!-- Main Stainless Hookah (Right) -->
+  <ellipse cx="1150" cy="790" rx="180" ry="22" fill="#000" opacity="0.55"/>
+  <path d="M1085 520 L1015 740 Q1008 775 1045 780 L1255 780 Q1292 775 1285 740 L1215 520 Z" fill="#1e293b" fill-opacity="0.7" stroke="#CC8400" stroke-width="3"/>
+  <rect x="1135" y="210" width="30" height="310" fill="url(#steelS)"/>
+  <ellipse cx="1150" cy="518" rx="68" ry="15" fill="url(#goldS)"/>
+  <path d="M1030 225 Q1150 255 1270 225 L1245 208 Q1150 225 1055 208 Z" fill="url(#goldS)"/>
+  <path d="M1110 140 L1190 140 L1172 208 L1128 208 Z" fill="#0f172a" stroke="#CC8400" stroke-width="3"/>
+  <!-- Parts: Phunnel Head + Glowing Coals + Silicone Hose (Left) -->
+  <ellipse cx="430" cy="760" rx="220" ry="24" fill="#000" opacity="0.5"/>
+  <path d="M290 690 C220 620, 260 500, 350 520 C420 535, 410 640, 340 690" fill="none" stroke="#1e293b" stroke-width="26" stroke-linecap="round"/>
+  <path d="M330 690 L470 500" stroke="url(#goldS)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M540 580 Q540 690 640 690 Q740 690 740 580 Z" fill="url(#goldS)"/>
+  <ellipse cx="640" cy="580" rx="100" ry="26" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
+  <polygon points="480,680 545,660 575,695 510,715" fill="#fbbf24"/>
+  <polygon points="480,680 510,715 510,765 480,730" fill="#b45309"/>
+  <polygon points="510,715 575,695 575,745 510,765" fill="#CC8400"/>
+</svg>
